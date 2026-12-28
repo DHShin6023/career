@@ -8,12 +8,17 @@ window.addEventListener('scroll', () => {
 const fadeObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
+            // 등장 지연은 등장에만 쓰고 지운다 — 남겨두면 마우스 효과까지 늦어진다
+            entry.target.style.animationDelay = entry.target.style.transitionDelay;
+            entry.target.style.transitionDelay = '';
             entry.target.classList.add('visible');
+            fadeObserver.unobserve(entry.target);
         }
     });
 }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-document.querySelectorAll('.fade-in, .fade-up').forEach(el => fadeObserver.observe(el));
+// 첫 화면(.fade-in)은 아래에서 차례로 띄운다. 여기서 함께 관찰하면 한꺼번에 나타난다
+document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
 
 // Counter animation
 const counterObserver = new IntersectionObserver((entries) => {
@@ -46,8 +51,20 @@ function animateCounter(el) {
     requestAnimationFrame(update);
 }
 
-// Hero staggered fade in on load
-window.addEventListener('load', () => {
+// 첫 화면 글자의 글꼴을 먼저 받아, 등장 도중에 글꼴이 바뀌며 덜컥거리는 것을 막는다.
+// 느린 회선에서는 0.7초까지만 기다린다.
+function heroFontsReady(root) {
+    if (!document.fonts || !root) return Promise.resolve();
+    const text = root.textContent;
+    const loads = [400, 500, 700, 900].map(w => document.fonts.load(w + ' 1em "Noto Sans KR"', text));
+    return Promise.race([
+        Promise.all(loads).catch(() => {}),
+        new Promise(resolve => setTimeout(resolve, 700)),
+    ]);
+}
+
+// Hero staggered fade in
+heroFontsReady(document.getElementById('hero')).then(() => {
     document.querySelectorAll('#hero .fade-in').forEach((el, i) => {
         setTimeout(() => el.classList.add('visible'), i * 160);
     });

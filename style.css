@@ -145,7 +145,7 @@ body {
 
 .hero-subtitle {
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--gold);
     letter-spacing: 0.35em;
     margin-bottom: 18px;
@@ -406,7 +406,7 @@ body {
 
 .skills-title {
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-light);
     letter-spacing: 0.12em;
     margin-bottom: 20px;
@@ -485,7 +485,7 @@ body {
 .timeline-duration {
     font-size: 0.75rem;
     color: var(--gold);
-    font-weight: 600;
+    font-weight: 700;
     margin-top: 5px;
 }
 
@@ -670,7 +670,7 @@ body {
 
 .media-link {
     font-size: 0.82rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-light);
     transition: color 0.2s;
     white-space: nowrap;
@@ -752,7 +752,7 @@ a.work-card:hover .work-link { color: var(--gold); }
 
 .work-lead {
     font-size: 0.84rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--gold);
     line-height: 1.5;
     margin-bottom: 12px;
@@ -796,7 +796,7 @@ a.work-card:hover .work-link { color: var(--gold); }
     align-items: center;
     gap: 7px;
     font-size: 0.76rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-light);
 }
 
@@ -810,7 +810,7 @@ a.work-card:hover .work-link { color: var(--gold); }
 
 .work-link {
     font-size: 0.82rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-light);
     transition: color 0.2s;
     white-space: nowrap;
@@ -822,7 +822,7 @@ a.work-card:hover .work-link { color: var(--gold); }
     align-items: center;
     gap: 9px;
     font-size: 0.84rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-light);
     margin-bottom: 18px;
 }
@@ -961,7 +961,7 @@ a.work-card:hover .work-link { color: var(--gold); }
 .award-year {
     font-size: 0.78rem;
     color: var(--gold);
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: 7px;
 }
 
@@ -1050,18 +1050,25 @@ footer p {
 }
 
 /* ===== Animations ===== */
-.fade-in, .fade-up {
-    opacity: 0;
-    transition: opacity 0.75s ease, transform 0.75s ease;
-}
-
-.fade-in { transform: translateY(20px); }
-.fade-up { transform: translateY(44px); }
+/* 등장은 animation, 마우스 효과는 transition으로 나눈다.
+   둘 다 transition을 쓰면 한쪽이 다른 쪽을 덮어써 등장이 깨지거나 반응이 늦어진다. */
+.fade-in, .fade-up { opacity: 0; }
 
 .fade-in.visible,
 .fade-up.visible {
     opacity: 1;
-    transform: translateY(0);
+    animation: riseIn 0.75s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+}
+
+.fade-in { --rise: 20px; }
+.fade-up { --rise: 44px; }
+
+@keyframes riseIn {
+    from { opacity: 0; transform: translateY(var(--rise)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fade-in.visible, .fade-up.visible { animation: none; }
 }
 
 /* ===== Responsive ===== */
