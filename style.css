@@ -46,7 +46,6 @@ body {
 
 #navbar.scrolled {
     background: rgba(15, 30, 56, 0.97);
-    backdrop-filter: blur(12px);
     padding: 13px 0;
     box-shadow: 0 2px 24px rgba(0,0,0,0.35);
 }
@@ -1057,11 +1056,11 @@ footer p {
 .fade-in.visible,
 .fade-up.visible {
     opacity: 1;
-    animation: riseIn 0.75s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+    animation: riseIn 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
 }
 
 .fade-in { --rise: 20px; }
-.fade-up { --rise: 44px; }
+.fade-up { --rise: 32px; }
 
 @keyframes riseIn {
     from { opacity: 0; transform: translateY(var(--rise)); }
